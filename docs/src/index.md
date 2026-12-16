@@ -219,7 +219,9 @@ sol_sharp = solve(problem(nb); grid_size=500, opts...)
 for (n, s) in ((n0, sol_smooth), (nb, sol_sharp))
     println("n = ", n, ": B(T) = ", round(objective(s); digits=6), "  ", successful(s))
 end
+```
 
+```@example main
 plt = plot(; layout=(2, 1), size=(850, 450), legend=:outerright)
 for (n, s) in ((n0, sol_smooth), (nb, sol_sharp))
     plot!(plt[1], time_grid(s), t -> state(s)(t)[1]; label="n = $n", ylabel="S")
@@ -387,20 +389,26 @@ function trajectory(n, y)
     return (first=first_arc, full=full, sing=sing, last=last_arc)
 end
 
+grid(a, b) = range(a, b; length=60)
+hum(arc) = [z[1][1] for z in arc]                      # S along an arc
+chosen = map(path[[1, length(path) ÷ 2, end]]) do (ε, y)
+    n, tr = 1 / ε, trajectory(1 / ε, y)
+    u = [singular(s, z..., n) for (s, z) in zip(grid(y[7], y[6]), tr.sing)]
+    @printf("n = %5.1f: S in [%.4f, %.4f] and u in [%.4f, %.4f] on the singular arc\n",
+        n, extrema(hum(tr.sing))..., extrema(u)...)
+    (n, y[5:7], tr, u)
+end
+nothing # hide
+```
+
+```@example main
 plt = plot(; layout=(1, 2), size=(800, 350), xlabel="t", legend=[:topleft :topright])
-for (ε, y) in path[[1, length(path) ÷ 2, end]]
-    n, (t1, t2, t3) = 1 / ε, y[5:7]
-    tr = trajectory(n, y)
-    grid(a, b) = range(a, b; length=60)
+for (n, (t1, t2, t3), tr, u) in chosen
     t = [grid(t1, t0); NaN; grid(t2, t1); NaN; grid(t3, t2); NaN; grid(t3, T)]
-    S(a) = [z[1][1] for z in a]
-    plot!(plt[1], t, [S(tr.first); NaN; S(tr.full); NaN; S(tr.sing); NaN; S(tr.last)];
+    plot!(plt[1], t, [hum(tr.first); NaN; hum(tr.full); NaN; hum(tr.sing); NaN; hum(tr.last)];
         label="n = $(round(Int, n))", ylabel="S", xlims=(0.55, 1), ylims=(0.35, 0.85))
-    u = [singular(s, z..., n) for (s, z) in zip(grid(t3, t2), tr.sing)]
     plot!(plt[2], [t0; t1; t1; t2; t2; reverse(grid(t3, t2)); t3; T], [0; 0; 1; 1; u[end]; reverse(u); 0; 0];
         label="n = $(round(Int, n))", ylabel="u", xlims=(0.55, 1))
-    @printf("n = %5.1f: S in [%.4f, %.4f] and u in [%.4f, %.4f] on the singular arc\n",
-        n, extrema(S(tr.sing))..., extrema(u)...)
 end
 hline!(plt[1], [Sstar]; color=:black, linestyle=:dot, label="S⋆")
 ```
