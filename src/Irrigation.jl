@@ -1,4 +1,4 @@
-module CTAppTemplate
+module Irrigation
 
 greet() = print("Hello World!")
 
