@@ -1,6 +1,6 @@
-name = "CTAppTemplate"
-uuid = "eb604665-d64b-4d02-aa6d-8b42324a08dc"
-authors = ["Olivier Cots <olivier.cots@toulouse-inp.fr>"]
+name = "Irrigation"
+uuid = "11775aff-3ebd-4718-8d7e-19204bbaf7a7"
+authors = ["Jean-Baptiste Caillau"]
 version = "0.1.0"
 
 [compat]
