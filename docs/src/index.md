@@ -112,13 +112,10 @@ println("no rain:    B(T) = ", round(objective(sol_dry); digits=6), "  ", succes
 println("known rain: B(T) = ", round(objective(sol_wet); digits=6), "  ", successful(sol_wet))
 ```
 
-The notebook, with the same discretisation in Bocop, gives ``0.390230`` without rain and
-``0.500460`` with rain.
-
 ### Rain that is not forecast
 
-Suppose now that the farmer ignores that rain will come, and reacts to a shower with some delay. As in
-the notebook, the showers that begin at ``0.45`` and ``0.65`` are taken into account from the times ``0.5``
+Suppose now that the farmer ignores that rain will come, and reacts to a shower with some delay: the
+showers that begin at ``0.45`` and ``0.65`` are taken into account from the times ``0.5``
 and ``0.7`` on, with their intensity and their end, and the farmer goes back to a forecast without rain at
 ``0.6`` and ``0.85``. At each of these four times a new problem is solved, from the current state, with the
 water that is left. The rain that falls before the farmer reacts is neglected.
@@ -168,15 +165,9 @@ before the first shower, which fills the soil, and starts again after it. When i
 short irrigation at full flow brings the humidity to ``S^\star``, just before the first shower: the biomass is
 late by then, and the final one lies between that of the two other cases.*
 
-!!! note
-    The notebook gives ``0.457873`` for the adaptive irrigation. It passes to the next problem
-    the state of a grid point lying up to ``0.01`` after the restart time, so that the state gets
-    slightly ahead of time. The state is passed at the exact time here, hence a smaller value;
-    with the handover of the notebook, the model above gives ``0.4583``.
-
-    The delay matters. If the first shower is taken into account from its beginning, at ``0.45``, the
-    problem has no solution: the soil is then at ``S \simeq 0.7``, and so much rain makes ``S`` exceed ``1``
-    even without irrigation. When the rain is known in advance, the soil is left to dry before the shower.
+The delay matters. If the first shower were taken into account from its beginning, at ``0.45``, the
+problem would have no solution: the soil is then at ``S \simeq 0.7``, and so much rain makes ``S`` exceed ``1``
+even without irrigation. When the rain is known in advance, the soil is left to dry before the shower.
 
 ## Logistic growth: a singular arc at a corner
 
@@ -370,11 +361,6 @@ for (ε, v) in vals[unique([1:4:end; end])]
 end
 @printf("n → ∞       %.5f   %.5f   %.5f   %.7f\n", lim...)
 ```
-
-The notebook optimises the switching times directly on the non-smooth problem, with ``S = S^\star``
-imposed on the third arc. It finds ``t_1 = 0.5962``, ``t_2 = 0.6304``, ``t_3 = 0.9451`` and
-``B(T) = 0.0389155``. The limit of the smooth problems, in which nothing is imposed on this arc,
-agrees.
 
 ```@example main
 function trajectory(n, y)
