@@ -30,7 +30,11 @@ for f in ("Manifest.toml", "Project.toml")
     cp(joinpath(@__DIR__, f), joinpath(PUBLIC, "assets", f); force=true)
 end
 # Since `src/public/` exists, DocumenterVitepress does not copy the logo itself.
-cp(joinpath(@__DIR__, "src", "assets", "logo.svg"), joinpath(PUBLIC, "logo.svg"); force=true)
+cp(
+    joinpath(@__DIR__, "src", "assets", "logo.svg"),
+    joinpath(PUBLIC, "logo.svg");
+    force=true,
+)
 
 repo_url = "github.com/control-toolbox/Irrigation.jl"
 
